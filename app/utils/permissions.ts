@@ -19,17 +19,9 @@ export const canAccess = (user: User | null, resource: string) => {
   if (!user) return false;
 
   const permissions = {
-    admin: [
-      "dashboard",
-      "users",
-      "quizzes",
-      "kyc",
-      "wallets",
-      "withdrawals",
-      "admins",
-    ],
-    moderator: ["dashboard", "users", "quizzes", "kyc"],
-    support: ["dashboard", "users", "kyc"],
+    admin: ["users", "quizzes", "kyc", "wallets", "withdrawals", "admins"],
+    moderator: ["users", "quizzes", "kyc"],
+    support: ["users", "kyc"],
   };
 
   return permissions[user.role]?.includes(resource) || false;

@@ -6,7 +6,6 @@ import {
   CreditCard,
   FileText,
   HelpCircle,
-  LayoutDashboard,
   LogOut,
   Settings,
   Shield,
@@ -19,9 +18,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch } from "../../store/hooks";
 
 const navItems = [
-  { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/users", icon: Users, label: "Users" },
+  // { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/quizzes", icon: FileText, label: "Quizzes" },
+  { href: "/users", icon: Users, label: "Users" },
+
   { href: "/kyc", icon: Shield, label: "KYC" },
   { href: "/wallets", icon: Wallet, label: "Wallets" },
   { href: "/withdrawals", icon: CreditCard, label: "Withdrawals" },

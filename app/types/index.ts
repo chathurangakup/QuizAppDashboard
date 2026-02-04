@@ -56,6 +56,19 @@ export interface Quiz {
   createdAt: string;
 }
 
+export interface QuizOption {
+  id: string;
+  quiz_id: string;
+  question: string;
+  option_text: string[];
+  correct_ans?: string;
+}
+
+export interface QuizOptionsResponse {
+  message: string;
+  options: QuizOption[];
+}
+
 export interface Wallet {
   id: string;
   userId: string;

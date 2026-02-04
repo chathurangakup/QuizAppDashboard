@@ -2,8 +2,9 @@ import { configureStore } from "@reduxjs/toolkit";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 
 import authReducer from "../store/slices/authSlice";
-import dashboardReducer from "./slices/dashboardSlice";
+
 import kycReducer from "./slices/kycSlice";
+import quizzesReducer from "./slices/quizzesSlice";
 import usersReducer from "./slices/usersSlice";
 // import kycReducer from "./slices/kycSlice";
 // import quizReducer from "./slices/quizSlice";
@@ -15,9 +16,9 @@ export const store = configureStore({
   reducer: {
     auth: authReducer,
 
-    dashboard: dashboardReducer,
     users: usersReducer,
     kyc: kycReducer,
+    quizzes: quizzesReducer,
     // kyc: kycReducer,
     // user: userReducer,
     // quiz: quizReducer,
