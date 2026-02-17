@@ -48,4 +48,13 @@ export const quizzesService = {
     const response = await api.post("/qoptions/create", payload);
     return response.data;
   },
+  updateQuizStatus: async (
+    quizId: string,
+    status: "ACTIVE" | "PROCESSING" | "COMPLETED",
+  ): Promise<any> => {
+    const response = await api.put(`/quiz/${quizId}/status`, {
+      status,
+    });
+    return response.data;
+  },
 };

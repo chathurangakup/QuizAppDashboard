@@ -1,28 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export function middleware(req: NextRequest) {
-  const token = req.cookies.get("access_token");
-  console.log("token", token);
+  const token = req.cookies.get("token")?.value;
+  console.log("token cxxxxx", token);
   const { pathname } = req.nextUrl;
 
   // Root route logic
   if (pathname === "/") {
     if (token) {
-      console.log("Token found, redirecting to dashboard");
-      return NextResponse.redirect(new URL("/dashboard", req.url));
+      return NextResponse.redirect(new URL("/quizzes", req.url));
     }
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
   // Protect dashboard routes
-  if (!token && pathname.startsWith("/dashboard")) {
+  if (!token && pathname.startsWith("/quizzes")) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  return NextResponse.next();
+  // ✅ Forward token to backend APIs
+  const requestHeaders = new Headers(req.headers);
+
+  if (token) {
+    requestHeaders.set("Authorization", `Bearer ${token}`);
+  }
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 }
 
-// 👇 MUST be in the same file
 export const config = {
-  matcher: ["/", "/dashboard/:path*"],
+  matcher: ["/", "/quizzes/:path*"],
 };

@@ -20,6 +20,7 @@ import { useAppDispatch } from "../../store/hooks";
 const navItems = [
   // { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/quizzes", icon: FileText, label: "Quizzes" },
+  { href: "/submitquizzes", icon: FileText, label: "Submit Quizzes" },
   { href: "/users", icon: Users, label: "Users" },
 
   { href: "/kyc", icon: Shield, label: "KYC" },

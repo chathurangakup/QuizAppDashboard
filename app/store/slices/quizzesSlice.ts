@@ -29,6 +29,9 @@ interface QuizzesState {
 
   createOptionLoading: boolean;
   createOptionError: string | null;
+
+  updateStatusLoading: boolean;
+  updateStatusError: string | null;
 }
 
 const initialState: QuizzesState = {
@@ -45,6 +48,8 @@ const initialState: QuizzesState = {
 
   createOptionLoading: false,
   createOptionError: null,
+  updateStatusLoading: false,
+  updateStatusError: null,
 };
 
 /* ===================== THUNKS ===================== */
@@ -100,6 +105,28 @@ export const createQuizOption = createAsyncThunk(
     } catch (error: any) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to add question",
+      );
+    }
+  },
+);
+
+export const updateQuizStatusThunk = createAsyncThunk(
+  "quizzes/updateStatus",
+  async (
+    {
+      quizId,
+      status,
+    }: {
+      quizId: string;
+      status: "ACTIVE" | "PROCESSING" | "COMPLETED";
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      return await quizzesService.updateQuizStatus(quizId, status);
+    } catch (error: any) {
+      return rejectWithValue(
+        error.response?.data?.message || "Failed to update quiz status",
       );
     }
   },
@@ -176,6 +203,31 @@ const quizzesSlice = createSlice({
       .addCase(createQuizOption.rejected, (state, action) => {
         state.createOptionLoading = false;
         state.createOptionError = action.payload as string;
+      })
+
+      /* ---------- Update Quiz Status ---------- */
+      .addCase(updateQuizStatusThunk.pending, (state) => {
+        state.updateStatusLoading = true;
+        state.updateStatusError = null;
+      })
+      .addCase(updateQuizStatusThunk.fulfilled, (state, action) => {
+        state.updateStatusLoading = false;
+
+        const updatedQuiz = action.payload?.quiz;
+
+        if (updatedQuiz) {
+          const index = state.data.quizzes.findIndex(
+            (q) => q.id === updatedQuiz.id,
+          );
+
+          if (index !== -1) {
+            state.data.quizzes[index].status = updatedQuiz.status;
+          }
+        }
+      })
+      .addCase(updateQuizStatusThunk.rejected, (state, action) => {
+        state.updateStatusLoading = false;
+        state.updateStatusError = action.payload as string;
       });
   },
 });

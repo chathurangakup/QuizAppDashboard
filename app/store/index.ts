@@ -5,11 +5,12 @@ import authReducer from "../store/slices/authSlice";
 
 import kycReducer from "./slices/kycSlice";
 import quizzesReducer from "./slices/quizzesSlice";
+import submitquizzesReducer from "./slices/submitquizzesSlice";
 import usersReducer from "./slices/usersSlice";
 // import kycReducer from "./slices/kycSlice";
 // import quizReducer from "./slices/quizSlice";
 // import userReducer from "./slices/userSlice";
-// import walletReducer from "./slices/walletSlice";
+import walletReducer from "./slices/walletSlice";
 // import withdrawalReducer from "./slices/withdrawalSlice";
 
 export const store = configureStore({
@@ -19,10 +20,11 @@ export const store = configureStore({
     users: usersReducer,
     kyc: kycReducer,
     quizzes: quizzesReducer,
+    submitquizzes: submitquizzesReducer,
     // kyc: kycReducer,
     // user: userReducer,
     // quiz: quizReducer,
-    // wallet: walletReducer,
+    wallet: walletReducer,
     // withdrawal: withdrawalReducer,
   },
   middleware: (getDefaultMiddleware) =>

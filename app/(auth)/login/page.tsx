@@ -22,13 +22,13 @@ export default function LoginPage() {
     try {
       console.log("payload", email, password);
       const res = await loginAction({ email, password });
-      console.log("res", res.admin);
 
       if (res?.admin) {
         // Store admin ID in localStorage
         localStorage.setItem("adminId", res.admin.id);
         localStorage.setItem("userId", res.admin.id);
-        router.push("/dashboard");
+        console.log("res", res);
+        router.push("/quizzes");
       }
     } catch (err) {
       console.error(err);
